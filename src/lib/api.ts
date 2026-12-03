@@ -80,6 +80,9 @@ export type ApiOrder = {
   status: string;
   total: number;
   subtotal?: number;
+  shippingCost?: number;
+  shippingMethodCode?: string;
+  shippingMethodName?: string;
   placedAt?: string;
   createdAt?: string;
   store?: string;
@@ -87,6 +90,20 @@ export type ApiOrder = {
   shipments?: Array<{ carrier: string; trackingNumber: string }>;
   billingAddress?: Record<string, unknown>;
   shippingAddress?: Record<string, unknown>;
+};
+
+export type FedExStatus = {
+  store: string;
+  configured: boolean;
+  environment: "production" | "sandbox";
+  accountMasked: string;
+  shipper: {
+    street: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    countryCode: string;
+  };
 };
 
 export type ApiQuote = {

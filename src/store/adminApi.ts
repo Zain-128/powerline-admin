@@ -17,6 +17,7 @@ import type {
   ApiProduct,
   ApiQuote,
   ApiSettings,
+  FedExStatus,
   Paginated,
   StaffUser,
 } from "@/lib/api";
@@ -303,6 +304,10 @@ export const adminApi = createApi({
       query: () => "/admin/settings",
       providesTags: ["Settings"],
     }),
+    getFedExStatus: builder.query<FedExStatus, void>({
+      query: () => "/admin/shipping/fedex-status?store=powerline",
+      providesTags: ["Settings"],
+    }),
     updateSettings: builder.mutation<ApiSettings, Record<string, unknown>>({
       query: (body) => ({ url: "/admin/settings", method: "PATCH", body }),
       invalidatesTags: ["Settings"],
@@ -388,6 +393,7 @@ export const {
   useGetCustomersQuery,
   useUpdateCustomerTaxExemptMutation,
   useGetSettingsQuery,
+  useGetFedExStatusQuery,
   useUpdateSettingsMutation,
   useGetCouponsQuery,
   useCreateCouponMutation,

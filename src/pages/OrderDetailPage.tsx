@@ -25,6 +25,8 @@ export default function OrderDetailPage() {
     if (lastShipment) {
       setCarrier(lastShipment.carrier);
       setTracking(lastShipment.trackingNumber);
+    } else if (order?.shippingMethodName || order?.shippingMethodCode?.includes("FEDEX")) {
+      setCarrier(order.shippingMethodName || "FedEx");
     }
   }, [order]);
 
@@ -134,7 +136,15 @@ export default function OrderDetailPage() {
             )}
           </tbody>
         </table>
-        <p className="mt-4 font-bold">Total {formatMoney(order.total)}</p>
+        <div className="mt-4 space-y-1 text-sm">
+          <p className="text-muted">
+            Shipping{order.shippingMethodName ? ` (${order.shippingMethodName})` : ""}:{" "}
+            <span className="font-medium text-navy">
+              {order.shippingCost != null && order.shippingCost > 0 ? formatMoney(order.shippingCost) : "FREE"}
+            </span>
+          </p>
+          <p className="font-bold">Total {formatMoney(order.total)}</p>
+        </div>
       </div>
     </div>
   );
