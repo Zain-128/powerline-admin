@@ -9,7 +9,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [email, setEmail] = useState("admin@powerlinedevices.com");
-  const [password, setPassword] = useState("admin123");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(event: FormEvent) {
@@ -47,6 +47,7 @@ export default function LoginPage() {
           <input
             required
             type="password"
+            autoComplete="current-password"
             className="mt-1 w-full rounded-lg border border-line px-3 py-2"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

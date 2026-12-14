@@ -18,7 +18,7 @@ Backend: `../serverembassy-api` on port **4000**. Storefront: `../serverembassy-
 
 Staff login via `POST /api/auth/login`. The token is stored in `localStorage` (`se-admin-token`) and sent automatically with every request; expired/invalid tokens are cleared on 401.
 
-Default seed admin (after `npm run db:seed` in the API): `admin@serverembassy.com` / `admin123`.
+The seed admin (`npm run db:seed` in the API) takes its email and password from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the API `.env`.
 
 ## Products & bulk upload
 
