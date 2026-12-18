@@ -15,52 +15,18 @@ const STATUSES = [
   ["refunded", "Refunded"],
 ] as const;
 
-const STORES = [
-  ["powerline", "Powerline Devices"],
-  ["serverembassy", "Server Embassy"],
-  ["", "All Enterprise Channels"],
-] as const;
-
-function StoreBadge({ store }: { store?: string }) {
-  const s = (store || "powerline").toLowerCase();
-  if (s.includes("powerline") || s === "pl") {
-    return (
-      <span className="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-[#0066cc] border border-blue-200">
-        Power Line Devices
-      </span>
-    );
-  }
-  if (s.includes("serverembassy") || s === "se") {
-    return (
-      <span className="inline-flex items-center rounded-md bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200">
-        Server Embassy
-      </span>
-    );
-  }
-  if (s.includes("lucky") || s.includes("scoop")) {
-    return (
-      <span className="inline-flex items-center rounded-md bg-pink-50 px-2 py-0.5 text-xs font-semibold text-pink-700 border border-pink-200">
-        Lucky Scoop
-      </span>
-    );
-  }
-  return <span className="text-xs text-muted font-medium">{store || "Default"}</span>;
-}
-
 export default function OrdersPage() {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
-  const [store, setStore] = useState("powerline");
   const { data, isLoading } = useGetOrdersQuery({
     page,
     status: status || undefined,
-    store: store || undefined,
   });
 
   const orders = data?.items ?? [];
   const totalPages = data?.totalPages ?? 1;
 
-  if (isLoading && !data) return <TableSkeleton cols={6} rows={6} className="mt-6" />;
+  if (isLoading && !data) return <TableSkeleton cols={5} rows={6} className="mt-6" />;
 
   return (
     <div>
@@ -72,22 +38,6 @@ export default function OrdersPage() {
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          {/* Store / Channel Selector */}
-          <select
-            value={store}
-            onChange={(e) => {
-              setStore(e.target.value);
-              setPage(1);
-            }}
-            className="rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-navy shadow-xs"
-          >
-            {STORES.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-
           {/* Status Selector */}
           <select
             value={status}
@@ -111,7 +61,6 @@ export default function OrdersPage() {
           <thead className="bg-page text-left text-muted">
             <tr>
               <th className="px-4 py-3">Order</th>
-              <th className="px-4 py-3">Website</th>
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Date</th>
               <th className="px-4 py-3">Status</th>
@@ -121,7 +70,7 @@ export default function OrdersPage() {
           <tbody>
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   No orders match this filter.
                 </td>
               </tr>
@@ -132,9 +81,6 @@ export default function OrdersPage() {
                     <Link to={`/orders/${order.id}`} className="hover:text-brand font-semibold text-navy">
                       {order.orderNumber}
                     </Link>
-                  </td>
-                  <td className="px-4 py-3">
-                    <StoreBadge store={order.store} />
                   </td>
                   <td className="px-4 py-3 text-slate-600">{order.email}</td>
                   <td className="px-4 py-3 text-slate-500">

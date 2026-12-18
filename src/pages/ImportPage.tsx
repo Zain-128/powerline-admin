@@ -17,7 +17,7 @@ import { useImportProductsMutation } from "@/store/adminApi";
 const IMPORT_BATCH_SIZE = 200;
 
 /**
- * Exact Google Shopping / Server Embassy CSV headers
+ * Exact Google Shopping CSV headers
  * (from "Server Embassay 1st Uploaded File.csv").
  */
 const EXPECTED_COLUMNS: Array<[csvName: string, field: string]> = [
@@ -627,7 +627,7 @@ export default function ImportPage() {
           <p className="text-sm font-semibold text-navy">How it works</p>
           <ol className="mt-3 space-y-3">
             {[
-              ["Use the sample CSV", "Headers match your Server Embassy feed file exactly."],
+              ["Use the sample CSV", "Headers match your feed file exactly."],
               ["All fields are saved", "Price, sale, images, GTIN, MPN, qty, category, etc."],
               ["All products import", "Full file is uploaded in batches — no 100-row cap."],
               ["id is the SKU", "Same id updates; new id creates."],
