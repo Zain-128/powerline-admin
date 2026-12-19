@@ -119,7 +119,7 @@ export default function AdminLayout() {
         <header className="flex items-center justify-between border-b border-line bg-white px-8 py-4">
           <p className="text-sm text-muted">Connected to API · {user?.fullName || user?.email}</p>
           <a
-            href="http://localhost:3000"
+            href="https://powerlinedevices.com"
             target="_blank"
             rel="noreferrer"
             className="text-sm font-semibold text-brand"

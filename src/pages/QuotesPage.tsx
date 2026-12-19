@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { useGetQuotesQuery, useUpdateQuoteStatusMutation } from "@/store/adminApi";
 import { TableSkeleton } from "@/components/Skeleton";
 import Pagination from "@/components/Pagination";
+import QuoteDetails, { receivedAt } from "@/components/QuoteDetails";
 import { useToast, getErrorMessage } from "@/components/Toast";
 
 const statuses = ["new", "contacted", "quoted", "won", "lost"];
@@ -9,6 +11,7 @@ const statuses = ["new", "contacted", "quoted", "won", "lost"];
 export default function QuotesPage() {
   const { toast } = useToast();
   const [page, setPage] = useState(1);
+  const [openId, setOpenId] = useState<string | null>(null);
   const { data, isLoading } = useGetQuotesQuery({
     page,
   });
@@ -21,14 +24,14 @@ export default function QuotesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-navy">Quotes / RFQ</h1>
-          <p className="text-sm text-muted">Inbound bulk-quote and enterprise RFQ form submissions.</p>
+          <p className="text-sm text-muted">Inbound bulk-quote and enterprise RFQ form submissions. Open one to see its full details.</p>
         </div>
       </div>
 
       {isLoading ? (
-        <TableSkeleton cols={6} rows={5} className="mt-6" />
+        <TableSkeleton cols={7} rows={5} className="mt-6" />
       ) : (
-        <div className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+        <div className="mt-6 overflow-x-auto rounded-2xl bg-white ring-1 ring-line">
           <table className="w-full text-sm">
             <thead className="bg-page text-left text-muted">
               <tr>
@@ -37,22 +40,38 @@ export default function QuotesPage() {
                 <th className="px-4 py-3">Part #</th>
                 <th className="px-4 py-3">Qty</th>
                 <th className="px-4 py-3">Target</th>
+                <th className="px-4 py-3">Received</th>
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
             <tbody>
               {quotes.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-sm text-muted">
+                  <td colSpan={7} className="px-4 py-8 text-center text-sm text-muted">
                     No quote requests match this filter.
                   </td>
                 </tr>
               ) : (
-                quotes.map((quote) => (
-                  <tr key={quote.id} className="border-t border-line hover:bg-slate-50/50 transition">
+                quotes.map((quote) => {
+                  const open = openId === quote.id;
+                  const Arrow = open ? ChevronDown : ChevronRight;
+                  return (
+                  <Fragment key={quote.id}>
+                  <tr
+                    className="cursor-pointer border-t border-line hover:bg-slate-50/50 transition"
+                    onClick={() => setOpenId(open ? null : quote.id)}
+                  >
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-navy">{quote.name}</p>
-                      <p className="text-xs text-muted">{quote.email}</p>
+                      <button type="button" aria-expanded={open} className="flex items-start gap-2 text-left">
+                        <Arrow size={16} className="mt-0.5 shrink-0 text-brand" />
+                        <span>
+                          <span className="block font-semibold text-navy">{quote.name}</span>
+                          <span className="block text-xs text-muted">{quote.email}</span>
+                          <span className="block text-xs font-semibold text-brand">
+                            {open ? "Hide details" : "View details"}
+                          </span>
+                        </span>
+                      </button>
                     </td>
                     <td className="px-4 py-3 text-slate-700">{quote.company || "—"}</td>
                     <td className="px-4 py-3 font-mono text-xs font-semibold text-navy">{quote.partNumber || "—"}</td>
@@ -60,7 +79,8 @@ export default function QuotesPage() {
                     <td className="px-4 py-3 font-semibold text-navy">
                       {quote.targetPrice != null ? `$${quote.targetPrice}` : "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-xs text-slate-700">{receivedAt(quote)}</td>
+                    <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                       <select
                         className="rounded-lg border border-line px-2 py-1 text-xs"
                         value={quote.status}
@@ -81,7 +101,16 @@ export default function QuotesPage() {
                       </select>
                     </td>
                   </tr>
-                ))
+                  {open ? (
+                    <tr className="bg-page">
+                      <td colSpan={7} className="px-4 py-5">
+                        <QuoteDetails quote={quote} />
+                      </td>
+                    </tr>
+                  ) : null}
+                  </Fragment>
+                  );
+                })
               )}
             </tbody>
           </table>

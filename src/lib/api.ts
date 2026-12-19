@@ -110,12 +110,19 @@ export type ApiQuote = {
   id: string;
   name: string;
   email: string;
+  phone?: string;
   company?: string;
   partNumber?: string;
   quantity?: number;
   targetPrice?: number;
+  message?: string;
+  kind?: "rfq" | "rma" | "b2b";
   status: string;
   store?: string;
+  /** When the team was emailed about it, and which mailboxes accepted the email. */
+  alertAt?: string;
+  alertSentTo?: string[];
+  createdAt?: string;
 };
 
 export type ApiCustomer = {
