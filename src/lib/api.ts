@@ -125,6 +125,28 @@ export type ApiQuote = {
   createdAt?: string;
 };
 
+/** A mailbox the store sends from. The password itself never comes back from the API. */
+export type MailAccount = {
+  id: string;
+  email: string;
+  fromName: string;
+  username: string;
+  hasPassword: boolean;
+  host: string;
+  port: number;
+  lastTestAt: string | null;
+  lastTestOk: boolean | null;
+  lastError: string;
+};
+
+export type MailRoute = {
+  key: string;
+  label: string;
+  description: string;
+  fromEmail: string;
+  to: string[];
+};
+
 export type ApiCustomer = {
   id: string;
   fullName?: string;

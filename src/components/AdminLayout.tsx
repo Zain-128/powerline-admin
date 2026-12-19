@@ -12,6 +12,7 @@ import {
   Truck,
   FileText,
   Settings,
+  Mail,
   MailPlus,
   LogOut,
 } from "lucide-react";
@@ -54,6 +55,7 @@ const sections = [
       { to: "/pages", label: "CMS Pages", icon: FileText, roles: CONTENT },
       { to: "/messages", label: "Messages", icon: MailPlus, roles: SALES },
       { to: "/settings", label: "Settings", icon: Settings, roles: ALL },
+      { to: "/email-settings", label: "Email settings", icon: Mail, roles: ALL },
     ],
   },
 ];

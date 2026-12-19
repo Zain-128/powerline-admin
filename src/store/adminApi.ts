@@ -17,6 +17,8 @@ import type {
   ApiProduct,
   ApiQuote,
   ApiSettings,
+  MailAccount,
+  MailRoute,
   FedExStatus,
   Paginated,
   StaffUser,
@@ -77,6 +79,7 @@ export const adminApi = createApi({
     "Settings",
     "Coupons",
     "Messages",
+    "Mail",
     "Auth",
   ],
   endpoints: (builder) => ({
@@ -275,6 +278,30 @@ export const adminApi = createApi({
         })}`,
       providesTags: ["Quotes"],
     }),
+    getMailSettings: builder.query<{ accounts: MailAccount[]; routes: MailRoute[] }, void>({
+      query: () => "/admin/powerline-mail",
+      providesTags: ["Mail"],
+    }),
+    saveMailAccount: builder.mutation<
+      MailAccount,
+      { email: string; fromName: string; username: string; host: string; port: number; password?: string | null }
+    >({
+      query: (body) => ({ url: "/admin/powerline-mail/accounts", method: "PUT", body }),
+      invalidatesTags: ["Mail"],
+    }),
+    deleteMailAccount: builder.mutation<{ ok: boolean }, string>({
+      query: (email) => ({ url: `/admin/powerline-mail/accounts/${encodeURIComponent(email)}`, method: "DELETE" }),
+      invalidatesTags: ["Mail"],
+    }),
+    testMailAccount: builder.mutation<{ ok: boolean }, { email: string; to: string }>({
+      query: (body) => ({ url: "/admin/powerline-mail/accounts/test", method: "POST", body }),
+      // A failed test is saved on the mailbox too.
+      invalidatesTags: () => ["Mail"],
+    }),
+    saveMailRoute: builder.mutation<MailRoute, { key: string; fromEmail: string; to: string[] }>({
+      query: ({ key, ...body }) => ({ url: `/admin/powerline-mail/routes/${key}`, method: "PUT", body }),
+      invalidatesTags: ["Mail"],
+    }),
     updateQuoteStatus: builder.mutation<ApiQuote, { id: string; status: string }>({
       query: ({ id, status }) => ({
         url: `/admin/quotes/${id}/status`,
@@ -390,6 +417,11 @@ export const {
   useAddShipmentMutation,
   useGetQuotesQuery,
   useUpdateQuoteStatusMutation,
+  useGetMailSettingsQuery,
+  useSaveMailAccountMutation,
+  useDeleteMailAccountMutation,
+  useTestMailAccountMutation,
+  useSaveMailRouteMutation,
   useGetCustomersQuery,
   useUpdateCustomerTaxExemptMutation,
   useGetSettingsQuery,

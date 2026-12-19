@@ -19,6 +19,7 @@ import CouponsPage from "@/pages/CouponsPage";
 import ShippingPage from "@/pages/ShippingPage";
 import PagesPage from "@/pages/PagesPage";
 import SettingsPage from "@/pages/SettingsPage";
+import EmailSettingsPage from "@/pages/EmailSettingsPage";
 import MessagesPage from "@/pages/MessagesPage";
 
 export default function App() {
@@ -47,6 +48,7 @@ export default function App() {
               <Route path="/pages" element={<PagesPage />} />
               <Route path="/messages" element={<MessagesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/email-settings" element={<EmailSettingsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
